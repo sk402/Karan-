@@ -1,0 +1,120 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fire Ice Snack Game</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    color: white;
+    background: linear-gradient(270deg, #ff4d4d, #4da6ff, #ffcc00);
+    background-size: 600% 600%;
+    animation: bgMove 10s infinite;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0%}
+    50% {background-position: 100%}
+    100% {background-position: 0%}
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 28px;
+}
+
+.buttons button {
+    padding: 15px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+#score {
+    margin-top: 15px;
+}
+
+.win { color: #00ffcc; }
+.lose { color: #ff1a1a; }
+
+</style>
+</head>
+
+<body>
+
+<h1>🔥❄️🍔 Fire–Ice–Snack</h1>
+<p>Try to beat Karan 😈</p>
+
+<div class="buttons">
+    <button onclick="play('fire')">🔥 Fire</button>
+    <button onclick="play('ice')">❄️ Ice</button>
+    <button onclick="play('snack')">🍔 Snack</button>
+</div>
+
+<div id="result"></div>
+<div id="score"></div>
+
+<button onclick="resetGame()">🔄 Restart</button>
+
+<script>
+let userScore = 0;
+let karanScore = 0;
+
+function getWinningMove(user) {
+    if (user === "fire") return "ice";
+    if (user === "ice") return "snack";
+    return "fire";
+}
+
+function play(user) {
+
+    let karan;
+
+    // Fake thinking delay (feels real)
+    document.getElementById("result").innerHTML = "🤔 Karan is thinking...";
+
+    setTimeout(() => {
+        karan = getWinningMove(user);
+
+        karanScore++;
+
+        document.getElementById("result").innerHTML =
+            "You chose: " + user +
+            "<br>Karan chose: " + karan +
+            "<br><span class='lose'>😈 Karan wins!</span>";
+
+        document.getElementById("score").innerHTML =
+            "Score → You: " + userScore + " | Karan: " + karanScore;
+
+    }, 600);
+}
+
+function resetGame() {
+    userScore = 0;
+    karanScore = 0;
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("score").innerHTML = "";
+}
+
+// Basic protection (noob level)
+document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+
+</body>
+</html> 
